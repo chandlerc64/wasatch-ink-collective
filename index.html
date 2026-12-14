@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wasatch Ink Collective | Custom Tattoos in Salt Lake City, Utah</title>
+<meta name="description" content="Custom tattoos, cover-ups and piercings in Salt Lake City. Fine line, blackwork, traditional and color realism by award-winning local artists. Book a consultation today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0d0c;
+    --bg-2: #171513;
+    --card: #1e1b18;
+    --line: #2e2a26;
+    --text: #ece6dc;
+    --muted: #a39b8f;
+    --accent: #c8553d;
+    --accent-2: #e0a458;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+  .wrap { width: min(1180px, 92%); margin: 0 auto; }
+  h1, h2, h3 { font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: 0.03em; font-weight: 400; line-height: 1.05; }
+  h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin-bottom: 0.6rem; }
+  .eyebrow { color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.6rem; display: block; }
+  .lead { color: var(--muted); max-width: 620px; font-size: 1.05rem; }
+  section { padding: 96px 0; }
+  .btn { display: inline-block; padding: 14px 28px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; transition: transform .2s, background .2s, color .2s; cursor: pointer; border: 2px solid var(--accent); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #a8432e; border-color: #a8432e; transform: translateY(-2px); }
+  .btn-ghost { color: var(--text); background: transparent; border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--text); transform: translateY(-2px); }
+
+  /* Nav */
+  header { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  header.scrolled { background: rgba(14,13,12,.92); backdrop-filter: blur(10px); border-color: var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .logo { font-family: "Bebas Neue", sans-serif; font-size: 1.7rem; letter-spacing: .06em; display: flex; align-items: center; gap: 10px; }
+  .logo span { color: var(--accent); }
+  .nav ul { display: flex; gap: 32px; list-style: none; align-items: center; }
+  .nav ul a { font-size: .92rem; color: var(--muted); transition: color .2s; }
+  .nav ul a:hover { color: var(--text); }
+  .nav .btn { padding: 10px 22px; color: #fff; }
+  .menu-toggle { display: none; background: none; border: 0; color: var(--text); font-size: 1.8rem; cursor: pointer; }
+
+  /* Hero */
+  .hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding-top: 120px;
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(200,85,61,.22), transparent 55%),
+      radial-gradient(ellipse at 10% 90%, rgba(224,164,88,.12), transparent 50%),
+      var(--bg); }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(3.4rem, 9vw, 7.5rem); }
+  .hero h1 em { font-family: "Playfair Display", serif; font-style: italic; color: var(--accent-2); font-size: .7em; letter-spacing: 0; }
+  .hero p { margin: 22px 0 34px; }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-stats { display: flex; gap: 40px; margin-top: 52px; flex-wrap: wrap; }
+  .hero-stats strong { font-family: "Bebas Neue"; font-size: 2.4rem; display: block; color: var(--text); }
+  .hero-stats small { color: var(--muted); font-size: .82rem; }
+  .hero-art { aspect-ratio: 4/5; border-radius: 200px 200px var(--radius) var(--radius); border: 1px solid var(--line); background: linear-gradient(160deg, #221e1a, #121110); display: grid; place-items: center; padding: 40px; position: relative; }
+  .hero-art svg { width: 100%; height: auto; }
+  .hero-art::after { content: "Est. 2014 · SLC, UT"; position: absolute; bottom: 22px; font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); }
+
+  /* Marquee */
+  .marquee { border-block: 1px solid var(--line); background: var(--bg-2); overflow: hidden; padding: 18px 0; }
+  .marquee-track { display: flex; gap: 48px; width: max-content; animation: scroll 28s linear infinite; font-family: "Bebas Neue"; font-size: 1.6rem; color: var(--muted); }
+  .marquee-track span::after { content: "✦"; color: var(--accent); margin-left: 48px; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* Styles */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 48px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; transition: transform .25s, border-color .25s; }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .card h3 { font-size: 1.8rem; margin: 14px 0 8px; }
+  .card p { color: var(--muted); font-size: .95rem; }
+  .icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(200,85,61,.14); display: grid; place-items: center; color: var(--accent); font-size: 1.4rem; }
+
+  /* Artists */
+  #artists { background: var(--bg-2); }
+  .artist { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .artist-img { aspect-ratio: 1; display: grid; place-items: center; font-family: "Bebas Neue"; font-size: 5rem; color: rgba(255,255,255,.85); }
+  .artist-body { padding: 24px; }
+  .artist-body h3 { font-size: 1.9rem; }
+  .artist-body .role { color: var(--accent-2); font-size: .85rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
+  .artist-body p { color: var(--muted); font-size: .93rem; margin: 10px 0 14px; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tags span { font-size: .75rem; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; color: var(--muted); }
+
+  /* Gallery */
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px; }
+  .filters button { background: transparent; border: 1px solid var(--line); color: var(--muted); padding: 8px 18px; border-radius: 999px; cursor: pointer; font: inherit; font-size: .88rem; transition: all .2s; }
+  .filters button.active, .filters button:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+  .piece { aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; position: relative; overflow: hidden; transition: transform .3s, opacity .3s; }
+  .piece:hover { transform: scale(1.03); }
+  .piece svg { width: 62%; height: 62%; }
+  .piece figcaption { position: absolute; inset: auto 0 0 0; padding: 10px 14px; font-size: .78rem; background: linear-gradient(transparent, rgba(0,0,0,.85)); color: var(--text); opacity: 0; transition: opacity .25s; }
+  .piece:hover figcaption { opacity: 1; }
+  .piece.hide { display: none; }
+
+  /* Process */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 48px; counter-reset: step; }
+  .step { border-top: 2px solid var(--line); padding-top: 22px; }
+  .step::before { counter-increment: step; content: "0" counter(step); font-family: "Bebas Neue"; font-size: 2.6rem; color: var(--accent); }
+  .step h3 { font-size: 1.5rem; margin: 6px 0 8px; }
+  .step p { color: var(--muted); font-size: .93rem; }
+  .pricing { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .price { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  .price strong { font-family: "Bebas Neue"; font-size: 2.6rem; display: block; color: var(--accent-2); }
+  .price p { color: var(--muted); font-size: .9rem; }
+
+  /* Reviews */
+  #reviews { background: var(--bg-2); }
+  blockquote { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  blockquote .stars { color: var(--accent-2); letter-spacing: 3px; }
+  blockquote p { margin: 12px 0 16px; font-size: .98rem; }
+  blockquote cite { color: var(--muted); font-style: normal; font-size: .85rem; }
+
+  /* FAQ */
+  .faq { max-width: 820px; margin-top: 36px; }
+  details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+  summary::after { content: "+"; color: var(--accent); font-size: 1.4rem; line-height: 1; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); margin-top: 12px; }
+
+  /* Booking */
+  .book-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: start; }
+  .info-list { list-style: none; margin-top: 28px; display: grid; gap: 22px; }
+  .info-list li { display: flex; gap: 16px; }
+  .info-list strong { display: block; }
+  .info-list span { color: var(--muted); font-size: .95rem; }
+  .hours { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .92rem; }
+  .hours td { padding: 4px 0; color: var(--muted); }
+  .hours td:last-child { text-align: right; color: var(--text); }
+  form { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 34px; display: grid; gap: 16px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  label { font-size: .82rem; color: var(--muted); display: grid; gap: 6px; }
+  input, select, textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; color: var(--text); font: inherit; font-size: .95rem; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  textarea { min-height: 110px; resize: vertical; }
+  .check { display: flex; gap: 10px; align-items: center; font-size: .85rem; }
+  .form-msg { display: none; padding: 14px; border-radius: 10px; background: rgba(224,164,88,.12); color: var(--accent-2); font-size: .92rem; }
+  .map { margin-top: 28px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); height: 220px; }
+  .map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) invert(.9) contrast(.9); }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0; color: var(--muted); font-size: .85rem; }
+  .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .socials { display: flex; gap: 18px; }
+  .socials a:hover { color: var(--text); }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .book-grid { grid-template-columns: 1fr; }
+    .hero-art { width: 100%; max-width: 380px; margin: 0 auto; }
+    .grid-3, .pricing { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .nav ul { position: fixed; top: 76px; left: 0; right: 0; flex-direction: column; background: var(--bg); padding: 28px; gap: 22px; border-bottom: 1px solid var(--line); transform: translateY(-140%); transition: transform .3s; }
+    .nav ul.open { transform: none; }
+    .menu-toggle { display: block; }
+  }
+  @media (max-width: 560px) { .row, .steps { grid-template-columns: 1fr; } section { padding: 72px 0; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <nav class="wrap nav" aria-label="Main">
+    <a href="#" class="logo">
+      <svg width="30" height="30" viewBox="0 0 40 40" fill="none" stroke="#c8553d" stroke-width="2.5"><path d="M4 34 L16 10 L22 22 L27 14 L36 34 Z"/><circle cx="29" cy="7" r="3"/></svg>
+      Wasatch <span>Ink</span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul>
+      <li><a href="#styles">Styles</a></li>
+      <li><a href="#artists">Artists</a></li>
+      <li><a href="#gallery">Work</a></li>
+      <li><a href="#process">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#book" class="btn btn-primary">Book Now</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Custom Tattoo Studio · Salt Lake City, Utah</span>
+        <h1>Art that lasts <em>a lifetime</em></h1>
+        <p class="lead">Custom tattoos drawn just for you by artists who care about clean lines and good healing. Private studio in the heart of SLC, a short walk from TRAX. Walk-ins Thursday to Sunday.</p>
+        <div class="hero-ctas">
+          <a href="#book" class="btn btn-primary">Book a Consultation</a>
+          <a href="#gallery" class="btn btn-ghost">See Our Work</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12+</strong><small>Years in SLC</small></div>
+          <div><strong>8,000+</strong><small>Tattoos done</small></div>
+          <div><strong>4.9 ★</strong><small>600+ reviews</small></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 200 240" fill="none" stroke="#ece6dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Mountains (Wasatch) -->
+          <path d="M20 170 L70 95 L95 130 L125 75 L180 170" stroke="#e0a458"/>
+          <path d="M60 110 L70 95 L80 110 M115 90 L125 75 L136 92" stroke="#e0a458"/>
+          <!-- Sun -->
+          <circle cx="100" cy="60" r="22" stroke="#c8553d"/>
+          <path d="M100 28v-10 M100 102v6 M68 60h-10 M142 60h-10 M77 37l-7-7 M123 37l7-7" stroke="#c8553d"/>
+          <!-- Rose -->
+          <path d="M100 205 c-16 0 -24 -12 -18 -24 c6 -12 30 -12 36 0 c6 12 -2 24 -18 24z"/>
+          <path d="M92 190 c4 -8 14 -8 18 0 M95 196 c3 4 8 4 11 0"/>
+          <path d="M84 192 c-18 2 -28 -6 -32 -16 c12 0 22 4 30 10 M116 192 c18 2 28 -6 32 -16 c-12 0 -22 4 -30 10"/>
+          <path d="M20 170 h160" stroke-dasharray="2 6"/>
+          <!-- Banner -->
+          <path d="M40 222 h120 l-8 8 l8 8 h-120 l8 -8z" stroke="#c8553d"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Fine Line</span><span>Blackwork</span><span>American Traditional</span><span>Neo-Traditional</span><span>Color Realism</span><span>Japanese</span><span>Cover-Ups</span><span>Lettering</span>
+      <span>Fine Line</span><span>Blackwork</span><span>American Traditional</span><span>Neo-Traditional</span><span>Color Realism</span><span>Japanese</span><span>Cover-Ups</span><span>Lettering</span>
+    </div>
+  </div>
+
+  <section id="styles">
+    <div class="wrap">
+      <span class="eyebrow">What we do</span>
+      <h2>Every style, done right</h2>
+      <p class="lead">From a tiny first tattoo to a full sleeve, we draw every piece from scratch around your idea and your body.</p>
+      <div class="grid-3">
+        <div class="card reveal"><div class="icon">✒</div><h3>Fine Line &amp; Micro</h3><p>Delicate botanicals, script and minimal designs made to heal crisp and age well.</p></div>
+        <div class="card reveal"><div class="icon">◆</div><h3>Blackwork &amp; Ornamental</h3><p>Bold geometry, dotwork, mandalas and heavy black that stands out from across the room.</p></div>
+        <div class="card reveal"><div class="icon">⚓</div><h3>Traditional</h3><p>American and neo-traditional flash and custom pieces: bold lines and bright color that last.</p></div>
+        <div class="card reveal"><div class="icon">◉</div><h3>Color &amp; Realism</h3><p>Portraits, wildlife and photo-real pieces with smooth blends and deep contrast.</p></div>
+        <div class="card reveal"><div class="icon">↻</div><h3>Cover-Ups &amp; Reworks</h3><p>Regret a tattoo? We specialize in clever cover-ups and bringing faded work back to life.</p></div>
+        <div class="card reveal"><div class="icon">✧</div><h3>Piercing</h3><p>APP-standard piercing with implant-grade titanium and gold jewelry. Ages 18+ or with a guardian.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="artists">
+    <div class="wrap">
+      <span class="eyebrow">The crew</span>
+      <h2>Meet the artists</h2>
+      <p class="lead">Licensed, bloodborne-pathogen certified, and obsessed with their craft.</p>
+      <div class="grid-3">
+        <article class="artist reveal">
+          <div class="artist-img" style="background:linear-gradient(135deg,#c8553d,#5a1f14)">MR</div>
+          <div class="artist-body"><span class="role">Owner · Traditional</span><h3>Marisol Reyes</h3><p>Founded the shop in 2014 after a decade on the road. Known for bold neo-traditional animals and Wasatch landscapes.</p><div class="tags"><span>Neo-Trad</span><span>Color</span><span>Cover-Ups</span></div></div>
+        </article>
+        <article class="artist reveal">
+          <div class="artist-img" style="background:linear-gradient(135deg,#3a3632,#0e0d0c)">DK</div>
+          <div class="artist-body"><span class="role">Blackwork · Geometric</span><h3>Dane Kowalski</h3><p>Precise dotwork, sacred geometry and big blackout projects. Booking sleeves and back pieces now.</p><div class="tags"><span>Blackwork</span><span>Dotwork</span><span>Large Scale</span></div></div>
+        </article>
+        <article class="artist reveal">
+          <div class="artist-img" style="background:linear-gradient(135deg,#e0a458,#7a4a1c)">AL</div>
+          <div class="artist-body"><span class="role">Fine Line · Script</span><h3>Ava Lindqvist</h3><p>Single-needle florals, delicate lettering and tiny details. Perfect for first tattoos and matching sets.</p><div class="tags"><span>Fine Line</span><span>Floral</span><span>Lettering</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <span class="eyebrow">Portfolio</span>
+      <h2>Recent work</h2>
+      <p class="lead">A taste of what's left the chair lately. Follow us on Instagram for daily posts.</p>
+      <div class="filters" role="group" aria-label="Filter gallery">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="fine">Fine Line</button>
+        <button data-filter="black">Blackwork</button>
+        <button data-filter="trad">Traditional</button>
+      </div>
+      <div class="gallery" id="gallery-grid"></div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2>From idea to ink</h2>
+      <div class="steps">
+        <div class="step reveal"><h3>Send your idea</h3><p>Fill out the booking form with your concept, placement, size and any reference photos.</p></div>
+        <div class="step reveal"><h3>Consultation</h3><p>Free 15-minute chat in person or by video to fine-tune the design and give a quote.</p></div>
+        <div class="step reveal"><h3>Deposit &amp; design</h3><p>A $100 deposit holds your date and goes toward the final price. Your artist draws your piece.</p></div>
+        <div class="step reveal"><h3>Tattoo day</h3><p>Review the drawing, make tweaks, then get tattooed. You leave with aftercare and a follow-up check.</p></div>
+      </div>
+      <div class="pricing">
+        <div class="price reveal"><span class="eyebrow">Small &amp; flash</span><strong>From $100</strong><p>Shop minimum. Small fine-line pieces, lettering and walk-in flash.</p></div>
+        <div class="price reveal"><span class="eyebrow">Hourly custom</span><strong>$160 / hr</strong><p>Most custom work. Your artist will estimate the hours at your consult.</p></div>
+        <div class="price reveal"><span class="eyebrow">Full day</span><strong>$1,000</strong><p>Up to 7 hours for sleeves, back pieces and other large projects.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <span class="eyebrow">Kind words</span>
+      <h2>What clients say</h2>
+      <div class="grid-3">
+        <blockquote class="reveal"><div class="stars">★★★★★</div><p>"Ava turned my grandma's handwriting into the most delicate little tattoo. Healed perfectly. The shop is spotless and the vibe is so welcoming."</p><cite>Jess T., Sugar House</cite></blockquote>
+        <blockquote class="reveal"><div class="stars">★★★★★</div><p>"Dane finished my blackwork sleeve over four sessions. Insane linework, and he was patient with every change I asked for. Best shop in Salt Lake."</p><cite>Marcus L., Millcreek</cite></blockquote>
+        <blockquote class="reveal"><div class="stars">★★★★★</div><p>"Marisol covered a terrible tattoo from my twenties with a fox in the mountains. Nobody can tell anything was under it. Worth every penny."</p><cite>Dana R., Ogden</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <span class="eyebrow">Good to know</span>
+      <h2>FAQ</h2>
+      <div class="faq">
+        <details><summary>How old do I have to be?</summary><p>Utah law requires you to be 18 to get tattooed on your own. Under-18 tattoos need a parent or legal guardian present with ID and written consent. Everyone needs a valid government photo ID.</p></details>
+        <details><summary>Do you take walk-ins?</summary><p>Yes, Thursday to Sunday from noon, first come, first served, for small pieces and flash. Larger custom work is by appointment.</p></details>
+        <details><summary>How do deposits work?</summary><p>A $100 non-refundable deposit holds your appointment and comes off the final price. You can move your date once with 48 hours' notice.</p></details>
+        <details><summary>How should I prepare for my appointment?</summary><p>Get a good night's sleep, eat a full meal, drink water, and skip alcohol for 24 hours. Wear clothes that give easy access to the placement.</p></details>
+        <details><summary>How do I take care of my new tattoo?</summary><p>Keep it clean, wash gently with unscented soap 2–3 times a day, apply a thin layer of unscented lotion, and keep it out of the sun, pools and hot tubs for two weeks. Free touch-ups within 90 days.</p></details>
+        <details><summary>What forms of payment do you take?</summary><p>Cash, all major cards, Apple Pay and Google Pay. Gift cards are available in the shop and online.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap book-grid">
+      <div>
+        <span class="eyebrow">Get tattooed</span>
+        <h2>Book your session</h2>
+        <p class="lead">Tell us about your idea and we'll get back to you within 2 business days.</p>
+        <ul class="info-list">
+          <li><div class="icon">⌂</div><div><strong>Studio</strong><span>245 S Main St, Salt Lake City, UT 84111</span></div></li>
+          <li><div class="icon">☎</div><div><strong>Call or text</strong><span><a href="tel:+18015550142">(801) 555-0142</a></span></div></li>
+          <li><div class="icon">✉</div><div><strong>Email</strong><span><a href="mailto:hello@wasatchink.com">hello@wasatchink.com</a></span></div></li>
+          <li><div class="icon">◷</div><div style="flex:1"><strong>Hours</strong>
+            <table class="hours">
+              <tr><td>Mon – Tue</td><td>Closed</td></tr>
+              <tr><td>Wed</td><td>12pm – 8pm</td></tr>
+              <tr><td>Thu – Sat</td><td>12pm – 10pm</td></tr>
+              <tr><td>Sun</td><td>12pm – 6pm</td></tr>
+            </table></div></li>
+        </ul>
+        <div class="map">
+          <iframe title="Map of Salt Lake City" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-111.8990%2C40.7570%2C-111.8820%2C40.7660&amp;layer=mapnik&amp;marker=40.7615%2C-111.8910"></iframe>
+        </div>
+      </div>
+
+      <form id="booking-form" novalidate>
+        <div class="row">
+          <label>Name<input name="name" required autocomplete="name"></label>
+          <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        </div>
+        <div class="row">
+          <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+          <label>Preferred artist
+            <select name="artist"><option>No preference</option><option>Marisol Reyes</option><option>Dane Kowalski</option><option>Ava Lindqvist</option></select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Placement<input name="placement" placeholder="e.g. left forearm"></label>
+          <label>Approx. size
+            <select name="size"><option>Small (under 3")</option><option>Medium (3–6")</option><option>Large (6"+)</option><option>Sleeve / back piece</option></select>
+          </label>
+        </div>
+        <label>Describe your idea<textarea name="idea" required placeholder="Style, subject, colors, anything that inspires you…"></textarea></label>
+        <label class="check"><input type="checkbox" name="age" required> I am 18 or older, or will bring a parent or guardian.</label>
+        <button type="submit" class="btn btn-primary">Send Request</button>
+        <div class="form-msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="logo" style="font-size:1.3rem">Wasatch <span>Ink</span> Collective</div>
+    <div class="socials"><a href="#" aria-label="Instagram">Instagram</a><a href="#" aria-label="TikTok">TikTok</a><a href="#" aria-label="Facebook">Facebook</a></div>
+    <div>© <span id="year"></span> Wasatch Ink Collective · Licensed by Salt Lake County Health Dept.</div>
+  </div>
+</footer>
+
+<script>
+  // Sticky header + mobile menu
+  const header = document.querySelector('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 30), { passive: true });
+  const toggle = document.querySelector('.menu-toggle');
+  const menu = document.querySelector('.nav ul');
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  // Gallery: line-art placeholders until real photos are added
+  const art = {
+    rose: '<circle cx="50" cy="40" r="16"/><path d="M42 36c4-6 12-6 16 0M44 44c4 4 8 4 12 0M50 56v34M50 70c-10-4-16-2-20 4 8 2 14 0 20-4M50 78c10-4 16-2 20 4-8 2-14 0-20-4"/>',
+    moth: '<path d="M50 20v60M50 35c-20-18-38-8-34 10 4 16 22 14 34 0M50 35c20-18 38-8 34 10-4 16-22 14-34 0M50 55c-14 4-22 18-14 26 8 6 14-10 14-26M50 55c14 4 22 18 14 26-8 6-14-10-14-26"/><circle cx="32" cy="40" r="4"/><circle cx="68" cy="40" r="4"/>',
+    mandala: '<circle cx="50" cy="50" r="10"/><circle cx="50" cy="50" r="22"/><circle cx="50" cy="50" r="38" stroke-dasharray="2 5"/><path d="M50 12v16M50 72v16M12 50h16M72 50h16M23 23l11 11M66 66l11 11M77 23l-11 11M34 66l-11 11"/>',
+    dagger: '<path d="M50 8l6 52H44zM34 60h32M50 60v10"/><circle cx="50" cy="76" r="6"/><path d="M30 40c10 6 30 6 40 0"/>',
+    swallow: '<path d="M20 50c14-6 24-4 30 4 6-14 20-22 38-20-12 6-18 14-20 24 10 0 16 4 18 10-14-2-26 0-34 8-6-8-18-12-32-10 6-6 10-12 0-16z"/><circle cx="40" cy="50" r="2"/>',
+    peak: '<path d="M10 80L40 30l14 22 12-18 24 46z"/><path d="M34 40l6-10 6 10M60 40l6-6 6 8"/><circle cx="72" cy="20" r="7"/>',
+    snake: '<path d="M30 85c40 0 40-25 10-30-28-4-25-32 12-30 20 1 20 16 6 18"/><path d="M58 43l8 3-6 5"/>',
+    script: '<path d="M18 55c6-20 14-20 12 0s8-22 14-14c4 6-4 16 2 16s10-18 16-14c4 3-2 12 4 12 5 0 9-10 14-12"/><path d="M16 66h68" stroke-dasharray="1 4"/>'
+  };
+  const pieces = [
+    ['rose','fine','Fine-line rose · Ava'], ['mandala','black','Mandala · Dane'], ['swallow','trad','Swallow · Marisol'], ['moth','black','Luna moth · Dane'],
+    ['script','fine','Script · Ava'], ['dagger','trad','Dagger · Marisol'], ['peak','trad','Wasatch peaks · Marisol'], ['snake','fine','Botanical snake · Ava']
+  ];
+  const grid = document.getElementById('gallery-grid');
+  grid.innerHTML = pieces.map(([k, cat, cap]) => `
+    <figure class="piece" data-cat="${cat}">
+      <svg viewBox="0 0 100 100" fill="none" stroke="${cat === 'trad' ? '#c8553d' : cat === 'fine' ? '#e0a458' : '#ece6dc'}" stroke-width="${cat === 'black' ? 3 : 1.6}" stroke-linecap="round" stroke-linejoin="round">${art[k]}</svg>
+      <figcaption>${cap}</figcaption>
+    </figure>`).join('');
+  document.querySelectorAll('.filters button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    grid.querySelectorAll('.piece').forEach(p => p.classList.toggle('hide', f !== 'all' && p.dataset.cat !== f));
+  }));
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Booking form (front-end only: connect to Formspree, Netlify Forms or a backend to receive requests)
+  const form = document.getElementById('booking-form');
+  const msg = form.querySelector('.form-msg');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const missing = [...form.querySelectorAll('[required]')].filter(el => el.type === 'checkbox' ? !el.checked : !el.value.trim());
+    const email = form.elements.email;
+    msg.style.display = 'block';
+    if (missing.length) { msg.textContent = 'Please fill in your name, email, idea, and confirm your age.'; missing[0].focus(); return; }
+    if (!email.checkValidity()) { msg.textContent = 'Please enter a valid email address.'; email.focus(); return; }
+    msg.textContent = `Thanks, ${form.elements.name.value.trim().split(' ')[0]}! Your request is in. We'll reach out within 2 business days.`;
+    form.reset();
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
