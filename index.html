@@ -138,8 +138,15 @@
   .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
   .piece { aspect-ratio: 1; border: 1px solid var(--line); background: radial-gradient(circle at 50% 40%, #1d1522, #0b090e 75%); display: grid; place-items: center; position: relative; overflow: hidden; transition: transform .4s, border-color .4s; }
   .piece:hover { transform: scale(1.03); border-color: var(--gold-dim); }
-  .piece svg { width: 64%; height: 64%; transition: filter .4s; }
-  .piece:hover svg { filter: drop-shadow(0 0 10px rgba(196,42,53,.6)); }
+  .piece img, .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s, filter .4s; }
+  .piece:hover img, .shot:hover img { transform: scale(1.06); filter: brightness(1.15); }
+
+  /* Studio photos */
+  .studio-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: repeat(2, 1fr); gap: 16px; margin-top: 56px; }
+  .shot { border: 1px solid var(--line); overflow: hidden; position: relative; aspect-ratio: 1; transition: border-color .4s; }
+  .shot:first-child { grid-row: span 2; aspect-ratio: auto; }
+  .shot:hover { border-color: var(--gold-dim); }
+  .shot figcaption { position: absolute; inset: auto 0 0 0; padding: 12px 14px; font-family: "Cinzel", serif; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; background: linear-gradient(transparent, rgba(0,0,0,.85)); color: var(--gold); text-align: left; }
   .piece figcaption { position: absolute; inset: auto 0 0 0; padding: 12px 14px; font-style: italic; font-size: .95rem; background: linear-gradient(transparent, rgba(0,0,0,.9)); color: var(--text); opacity: 0; transition: opacity .3s; text-align: center; }
   .piece:hover figcaption { opacity: 1; }
   .piece.hide { display: none; }
@@ -213,6 +220,8 @@
     .grid-3, .pricing { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr 1fr; }
     .gallery { grid-template-columns: repeat(2, 1fr); }
+    .studio-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+    .shot:first-child { grid-column: span 2; grid-row: auto; aspect-ratio: 3/2; }
     .nav ul { position: fixed; top: 80px; left: 0; right: 0; flex-direction: column; background: var(--bg); padding: 30px; gap: 24px; border-bottom: 1px solid var(--gold-dim); transform: translateY(-140%); transition: transform .35s; }
     .nav ul.open { transform: none; }
     .menu-toggle { display: block; }
@@ -233,6 +242,7 @@
     <ul>
       <li><a href="#styles">Styles</a></li>
       <li><a href="#artists">Artists</a></li>
+      <li><a href="#studio">Studio</a></li>
       <li><a href="#gallery">Grimoire</a></li>
       <li><a href="#process">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -351,6 +361,22 @@
           </div>
           <div class="artist-body"><span class="role">Fine Line · Gothic Script</span><h3>Ava Lindqvist</h3><p>Single-needle moths, poison florals and delicate blackletter. Perfect for first marks and matching sets.</p><div class="tags"><span>Fine Line</span><span>Botanical</span><span>Lettering</span></div></div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="studio">
+    <div class="wrap center">
+      <span class="eyebrow">The Sanctum</span>
+      <h2>Inside the Studio</h2>
+      <p class="lead">A private, spotless studio with dedicated stations and a quiet room for consultations.</p>
+      <!-- Placeholder photos: swap each src for the client's real shop photos -->
+      <div class="studio-grid">
+        <figure class="shot reveal"><img src="images/shop-01.svg" alt="Main tattoo floor" loading="lazy"><figcaption>Main tattoo floor</figcaption></figure>
+        <figure class="shot reveal"><img src="images/shop-02.svg" alt="Front entrance" loading="lazy"><figcaption>Front entrance</figcaption></figure>
+        <figure class="shot reveal"><img src="images/shop-03.svg" alt="Lobby and flash wall" loading="lazy"><figcaption>Lobby &amp; flash wall</figcaption></figure>
+        <figure class="shot reveal"><img src="images/shop-04.svg" alt="Private tattoo station" loading="lazy"><figcaption>Private station</figcaption></figure>
+        <figure class="shot reveal"><img src="images/shop-05.svg" alt="Consultation room" loading="lazy"><figcaption>Consultation room</figcaption></figure>
       </div>
     </div>
   </section>
@@ -513,26 +539,17 @@
     })();
   })();
 
-  // Gallery: line-art placeholders until real photos are added
-  const art = {
-    dragon: '<path d="M20 70c10-30 40-46 62-34-10 0-16 4-18 10 8-2 14 2 14 8-10-4-20 0-24 8l-6 18c-4-8-14-10-28-10z"/><path d="M64 46c6-14 18-20 26-18-4 4-6 8-4 14"/><circle cx="74" cy="40" r="1.6" fill="currentColor"/><path d="M38 60l-6-14 10 6M48 54l-2-14 8 10"/>',
-    skull: '<path d="M50 16c-18 0-30 12-28 30 1 10 7 16 12 18v12h32V64c5-2 11-8 12-18 2-18-10-30-28-30z"/><circle cx="39" cy="44" r="7"/><circle cx="61" cy="44" r="7"/><path d="M50 54l-4 8h8zM42 76v-6M50 76v-6M58 76v-6"/><path d="M14 86c10-6 22-6 36 0 14-6 26-6 36 0"/>',
-    sigil: '<circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="28" stroke-dasharray="2 4"/><path d="M50 14L71 79 16 39h68L29 79z"/><circle cx="50" cy="50" r="4"/>',
-    sword: '<path d="M50 8l5 8-2 52h-6l-2-52z"/><path d="M30 68c8-4 14-2 20 0 6-2 12-4 20 0-8 4-14 4-20 4s-12 0-20-4z"/><path d="M50 72v12"/><circle cx="50" cy="88" r="4"/><path d="M50 30c-14 4-18 16-8 22M50 30c14 4 18 16 8 22"/>',
-    raven: '<path d="M20 60c10-4 18-14 24-26 4-8 12-12 20-10l10 4-8 2c4 8 2 20-8 28-10 8-26 8-38 2z"/><circle cx="62" cy="30" r="1.8" fill="currentColor"/><path d="M40 66l-8 18M48 66l-2 18M72 26l10-2"/><path d="M28 58c8-2 16-8 20-16"/>',
-    moth: '<path d="M50 20v60M50 35c-20-18-38-8-34 10 4 16 22 14 34 0M50 35c20-18 38-8 34 10-4 16-22 14-34 0M50 55c-14 4-22 18-14 26 8 6 14-10 14-26M50 55c14 4 22 18 14 26-8 6-14-10-14-26"/><path d="M44 42l6-6 6 6-6 6z"/><path d="M46 20c-4-6-8-8-12-8M54 20c4-6 8-8 12-8"/>',
-    castle: '<path d="M14 86h72M20 86V50h10v-8h6v8h8V30h-4v-8h20v8h-4v20h8v-8h6v8h10v36"/><path d="M46 86V72a4 4 0 0 1 8 0v14M50 22V10l8 4-8 4"/><circle cx="76" cy="18" r="8"/>',
-    rose: '<circle cx="50" cy="36" r="14"/><path d="M42 32c4-6 12-6 16 0M44 40c4 4 8 4 12 0M50 50v38"/><path d="M50 64c-10-4-16-2-20 4 8 2 14 0 20-4M50 74c10-4 16-2 20 4-8 2-14 0-20-4"/><path d="M50 58l-4-3M50 70l4-3M50 82l-4-3"/>'
-  };
+  // Gallery: placeholder photos until the client's real work photos arrive.
+  // To swap one in: put the photo in images/ and change its file name here.
   const pieces = [
-    ['dragon','fantasy','Sword-wyrm · Marisol'], ['sigil','black','Pentacle sigil · Dane'], ['moth','fine','Death moth · Ava'], ['skull','fantasy','Crowned skull · Marisol'],
-    ['castle','fantasy','Forsaken keep · Marisol'], ['sword','black','Cursed blade · Dane'], ['raven','black','Raven omen · Dane'], ['rose','fine','Thorned rose · Ava']
+    ['work-01.svg','fantasy','Dragon sleeve · Marisol'], ['work-02.svg','black','Occult sigil · Dane'], ['work-03.svg','fine','Death moth · Ava'], ['work-04.svg','fantasy','Crowned skull · Marisol'],
+    ['work-05.svg','fantasy','Forsaken castle · Marisol'], ['work-06.svg','black','Cursed blade · Dane'], ['work-07.svg','black','Raven omen · Dane'], ['work-08.svg','fine','Thorned rose · Ava'],
+    ['work-09.svg','fantasy','Reaper back piece · Marisol'], ['work-10.svg','black','Dotwork mandala · Dane'], ['work-11.svg','fine','Gothic script · Ava'], ['work-12.svg','fantasy','Cover-up wyvern · Marisol']
   ];
-  const colors = { fantasy: '#c42a35', black: '#e8dfcf', fine: '#c9a45c' };
   const grid = document.getElementById('gallery-grid');
-  grid.innerHTML = pieces.map(([k, cat, cap]) => `
+  grid.innerHTML = pieces.map(([file, cat, cap]) => `
     <figure class="piece reveal" data-cat="${cat}">
-      <svg viewBox="0 0 100 100" fill="none" stroke="${colors[cat]}" style="color:${colors[cat]}" stroke-width="${cat === 'black' ? 2.6 : 1.5}" stroke-linecap="round" stroke-linejoin="round">${art[k]}</svg>
+      <img src="images/${file}" alt="${cap.split(' · ')[0]} tattoo" loading="lazy">
       <figcaption>${cap}</figcaption>
     </figure>`).join('');
   document.querySelectorAll('.filters button').forEach(btn => btn.addEventListener('click', () => {

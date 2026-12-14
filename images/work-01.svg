@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Placeholder: Dragon sleeve">
+<defs>
+<radialGradient id="g" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#5e0d14" stop-opacity=".8"/><stop offset=".6" stop-color="#1a1320"/><stop offset="1" stop-color="#07060a"/></radialGradient>
+<pattern id="p" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v22" stroke="#c9a45c" stroke-opacity=".05" stroke-width="2"/></pattern>
+</defs>
+<rect width="800" height="800" fill="url(#g)"/><rect width="800" height="800" fill="url(#p)"/>
+<rect x="18" y="18" width="764" height="764" fill="none" stroke="#8a6d36" stroke-opacity=".7"/>
+<rect x="28" y="28" width="744" height="744" fill="none" stroke="#2d2333" stroke-dasharray="4 6"/>
+<path d="M18 48V18h30M752 18h30v30M18 752v30h30M752 782h30v-30" stroke="#c9a45c" stroke-width="3" fill="none"/>
+<g fill="none" stroke="#c9a45c" stroke-width="3" stroke-linejoin="round" opacity=".85" transform="translate(400.0 350.0)"><path d="M-40 -18h18l8-12h28l8 12h18a6 6 0 0 1 6 6v44a6 6 0 0 1-6 6h-80a6 6 0 0 1-6-6v-44a6 6 0 0 1 6-6z"/><circle cx="0" cy="10" r="16"/><circle cx="0" cy="10" r="7" fill="#c9a45c" opacity=".35"/></g>
+<text x="400.0" y="440.0" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="32" letter-spacing="4" fill="#c9a45c">DARK FANTASY</text>
+<text x="400.0" y="480.0" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="46" fill="#e8dfcf">Dragon sleeve</text>
+<text x="400.0" y="518.0" text-anchor="middle" font-family="Georgia, serif" font-size="16" letter-spacing="3" fill="#a3968a" fill-opacity=".8">PLACEHOLDER · REPLACE WITH CLIENT PHOTO</text>
+</svg>
