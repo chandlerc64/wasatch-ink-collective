@@ -4,172 +4,221 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wasatch Ink Collective | Custom Tattoos in Salt Lake City, Utah</title>
-<meta name="description" content="Custom tattoos, cover-ups and piercings in Salt Lake City. Fine line, blackwork, traditional and color realism by award-winning local artists. Book a consultation today.">
+<meta name="description" content="Dark fantasy, blackwork and custom tattoos in Salt Lake City. Dragons, skulls, occult ornament, gothic script and cover-ups by award-winning local artists. Book a consultation today.">
+<meta name="theme-color" content="#08070a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0e0d0c;
-    --bg-2: #171513;
-    --card: #1e1b18;
-    --line: #2e2a26;
-    --text: #ece6dc;
-    --muted: #a39b8f;
-    --accent: #c8553d;
-    --accent-2: #e0a458;
-    --radius: 14px;
+    --bg: #08070a;
+    --bg-2: #0f0c12;
+    --card: #15111a;
+    --line: #2d2333;
+    --text: #e8dfcf;
+    --muted: #a3968a;
+    --blood: #9e1b25;
+    --blood-hi: #c42a35;
+    --gold: #c9a45c;
+    --gold-dim: #8a6d36;
+    --violet: #4b2a5e;
+    --radius: 4px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  body { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.12rem; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+  body::before { /* grain + vignette */
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100;
+    background:
+      radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.65) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+  }
   a { color: inherit; text-decoration: none; }
   img, svg { display: block; max-width: 100%; }
+  ::selection { background: var(--blood); color: #fff; }
   .wrap { width: min(1180px, 92%); margin: 0 auto; }
-  h1, h2, h3 { font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: 0.03em; font-weight: 400; line-height: 1.05; }
-  h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin-bottom: 0.6rem; }
-  .eyebrow { color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.6rem; display: block; }
-  .lead { color: var(--muted); max-width: 620px; font-size: 1.05rem; }
-  section { padding: 96px 0; }
-  .btn { display: inline-block; padding: 14px 28px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; transition: transform .2s, background .2s, color .2s; cursor: pointer; border: 2px solid var(--accent); }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { background: #a8432e; border-color: #a8432e; transform: translateY(-2px); }
-  .btn-ghost { color: var(--text); background: transparent; border-color: var(--line); }
-  .btn-ghost:hover { border-color: var(--text); transform: translateY(-2px); }
+  h1, h2, h3 { font-family: "Cinzel", serif; font-weight: 400; line-height: 1.1; letter-spacing: .04em; }
+  h2 { font-family: "Cinzel Decorative", serif; font-size: clamp(2.1rem, 4.6vw, 3.3rem); margin-bottom: .7rem; color: var(--text); text-shadow: 0 0 30px rgba(158,27,37,.35); }
+  .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .35em; font-family: "Cinzel", serif; font-size: .74rem; margin-bottom: .8rem; display: flex; align-items: center; gap: 12px; }
+  .eyebrow::before, .eyebrow::after { content: ""; height: 1px; width: 28px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  .eyebrow::after { transform: scaleX(-1); }
+  .center { text-align: center; }
+  .center .eyebrow { justify-content: center; }
+  .center .lead { margin-inline: auto; }
+  .lead { color: var(--muted); max-width: 640px; font-size: 1.2rem; }
+  section { padding: 110px 0; position: relative; }
+  .divider { display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--gold-dim); margin: 0 auto; width: min(560px, 80%); }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-dim), transparent); }
+
+  .btn { display: inline-block; padding: 14px 30px; font-family: "Cinzel", serif; font-size: .82rem; letter-spacing: .2em; text-transform: uppercase; transition: all .3s; cursor: pointer; border: 1px solid var(--gold-dim); position: relative; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%); }
+  .btn-primary { background: linear-gradient(180deg, var(--blood-hi), var(--blood) 60%, #5e0d14); color: #f6e9d4; border-color: var(--blood-hi); }
+  .btn-primary:hover { box-shadow: 0 0 28px rgba(196,42,53,.6); filter: brightness(1.15); }
+  .btn-ghost { color: var(--gold); background: rgba(201,164,92,.04); }
+  .btn-ghost:hover { background: rgba(201,164,92,.14); color: var(--text); }
 
   /* Nav */
-  header { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
-  header.scrolled { background: rgba(14,13,12,.92); backdrop-filter: blur(10px); border-color: var(--line); }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
-  .logo { font-family: "Bebas Neue", sans-serif; font-size: 1.7rem; letter-spacing: .06em; display: flex; align-items: center; gap: 10px; }
-  .logo span { color: var(--accent); }
-  .nav ul { display: flex; gap: 32px; list-style: none; align-items: center; }
-  .nav ul a { font-size: .92rem; color: var(--muted); transition: color .2s; }
-  .nav ul a:hover { color: var(--text); }
-  .nav .btn { padding: 10px 22px; color: #fff; }
-  .menu-toggle { display: none; background: none; border: 0; color: var(--text); font-size: 1.8rem; cursor: pointer; }
+  header { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .4s, border-color .4s; border-bottom: 1px solid transparent; }
+  header.scrolled { background: rgba(8,7,10,.9); backdrop-filter: blur(10px); border-color: var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 80px; }
+  .logo { font-family: "Cinzel Decorative", serif; font-size: 1.35rem; letter-spacing: .06em; display: flex; align-items: center; gap: 12px; }
+  .logo span { color: var(--blood-hi); }
+  .nav ul { display: flex; gap: 30px; list-style: none; align-items: center; }
+  .nav ul a { font-family: "Cinzel", serif; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+  .nav ul a:hover { color: var(--gold); }
+  .nav .btn { padding: 10px 22px; color: #f6e9d4; }
+  .menu-toggle { display: none; background: none; border: 0; color: var(--gold); font-size: 1.8rem; cursor: pointer; }
 
   /* Hero */
-  .hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding-top: 120px;
+  .hero { min-height: 100vh; display: flex; align-items: center; overflow: hidden; padding-top: 130px;
     background:
-      radial-gradient(ellipse at 80% 20%, rgba(200,85,61,.22), transparent 55%),
-      radial-gradient(ellipse at 10% 90%, rgba(224,164,88,.12), transparent 50%),
-      var(--bg); }
-  .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
-  .hero h1 { font-size: clamp(3.4rem, 9vw, 7.5rem); }
-  .hero h1 em { font-family: "Playfair Display", serif; font-style: italic; color: var(--accent-2); font-size: .7em; letter-spacing: 0; }
-  .hero p { margin: 22px 0 34px; }
-  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
-  .hero-stats { display: flex; gap: 40px; margin-top: 52px; flex-wrap: wrap; }
-  .hero-stats strong { font-family: "Bebas Neue"; font-size: 2.4rem; display: block; color: var(--text); }
-  .hero-stats small { color: var(--muted); font-size: .82rem; }
-  .hero-art { aspect-ratio: 4/5; border-radius: 200px 200px var(--radius) var(--radius); border: 1px solid var(--line); background: linear-gradient(160deg, #221e1a, #121110); display: grid; place-items: center; padding: 40px; position: relative; }
+      radial-gradient(ellipse at 72% 30%, rgba(158,27,37,.28), transparent 50%),
+      radial-gradient(ellipse at 15% 85%, rgba(75,42,94,.35), transparent 55%),
+      linear-gradient(180deg, #0b0910, var(--bg)); }
+  .fog { position: absolute; inset: auto -20% 0 -20%; height: 45%; pointer-events: none;
+    background: radial-gradient(ellipse at 30% 100%, rgba(170,150,190,.10), transparent 60%), radial-gradient(ellipse at 75% 100%, rgba(170,150,190,.08), transparent 55%);
+    animation: drift 18s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translateX(8%); } }
+  #embers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; position: relative; z-index: 2; }
+  .hero h1 { font-family: "Cinzel Decorative", serif; font-size: clamp(2.8rem, 7vw, 5.6rem); font-weight: 700; line-height: 1.02;
+    background: linear-gradient(180deg, #f3e7cf 20%, #b8925a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 30px rgba(158,27,37,.45)); }
+  .hero h1 em { display: block; font-family: "UnifrakturMaguntia", serif; font-style: normal; font-weight: 400; font-size: .62em; letter-spacing: .02em;
+    background: linear-gradient(180deg, var(--blood-hi), #6b0f17); -webkit-background-clip: text; background-clip: text; margin-top: 10px; }
+  .hero p { margin: 26px 0 36px; }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero-stats { display: flex; gap: 44px; margin-top: 56px; flex-wrap: wrap; }
+  .hero-stats strong { font-family: "Cinzel", serif; font-size: 2.1rem; display: block; color: var(--gold); }
+  .hero-stats small { color: var(--muted); font-size: .9rem; font-style: italic; }
+  .hero-art { aspect-ratio: 4/5.2; border-radius: 220px 220px 0 0; border: 1px solid var(--gold-dim); outline: 1px solid rgba(201,164,92,.25); outline-offset: 10px;
+    background: radial-gradient(circle at 50% 30%, #241828, #0c0a0f 70%); display: grid; place-items: center; padding: 34px; position: relative; box-shadow: 0 0 80px rgba(158,27,37,.25), inset 0 0 60px rgba(0,0,0,.8); }
   .hero-art svg { width: 100%; height: auto; }
-  .hero-art::after { content: "Est. 2014 · SLC, UT"; position: absolute; bottom: 22px; font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); }
+  .hero-art .glow { animation: pulse 4s ease-in-out infinite; transform-origin: center; }
+  @keyframes pulse { 50% { opacity: .55; } }
+  .hero-art::after { content: "Est. MMXIV · Salt Lake City"; position: absolute; bottom: -38px; font-family: "Cinzel", serif; font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-dim); }
 
   /* Marquee */
-  .marquee { border-block: 1px solid var(--line); background: var(--bg-2); overflow: hidden; padding: 18px 0; }
-  .marquee-track { display: flex; gap: 48px; width: max-content; animation: scroll 28s linear infinite; font-family: "Bebas Neue"; font-size: 1.6rem; color: var(--muted); }
-  .marquee-track span::after { content: "✦"; color: var(--accent); margin-left: 48px; }
+  .marquee { border-block: 1px solid var(--line); background: #0c0a0f; overflow: hidden; padding: 18px 0; }
+  .marquee-track { display: flex; gap: 48px; width: max-content; animation: scroll 36s linear infinite; font-family: "Cinzel", serif; letter-spacing: .2em; text-transform: uppercase; font-size: 1rem; color: var(--muted); }
+  .marquee-track span::after { content: "✠"; color: var(--blood-hi); margin-left: 48px; }
   @keyframes scroll { to { transform: translateX(-50%); } }
 
-  /* Styles */
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 48px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; transition: transform .25s, border-color .25s; }
-  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
-  .card h3 { font-size: 1.8rem; margin: 14px 0 8px; }
-  .card p { color: var(--muted); font-size: .95rem; }
-  .icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(200,85,61,.14); display: grid; place-items: center; color: var(--accent); font-size: 1.4rem; }
+  /* Cards */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+  .card { background: linear-gradient(180deg, var(--card), #0e0b12); border: 1px solid var(--line); padding: 34px 30px; position: relative; transition: transform .35s, border-color .35s, box-shadow .35s; }
+  .card::before, .card::after { content: ""; position: absolute; width: 18px; height: 18px; border: 1px solid var(--gold-dim); transition: border-color .35s; }
+  .card::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+  .card::after { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+  .card:hover { transform: translateY(-5px); border-color: var(--blood); box-shadow: 0 18px 50px rgba(158,27,37,.18); }
+  .card:hover::before, .card:hover::after { border-color: var(--gold); }
+  .card h3 { font-size: 1.35rem; margin: 18px 0 10px; color: var(--gold); }
+  .card p { color: var(--muted); }
+  .icon { width: 52px; height: 52px; display: grid; place-items: center; color: var(--blood-hi); font-size: 1.5rem; border: 1px solid var(--line); transform: rotate(45deg); }
+  .icon > * , .icon { line-height: 1; }
+  .icon span { transform: rotate(-45deg); display: block; }
 
   /* Artists */
-  #artists { background: var(--bg-2); }
-  .artist { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  .artist-img { aspect-ratio: 1; display: grid; place-items: center; font-family: "Bebas Neue"; font-size: 5rem; color: rgba(255,255,255,.85); }
-  .artist-body { padding: 24px; }
-  .artist-body h3 { font-size: 1.9rem; }
-  .artist-body .role { color: var(--accent-2); font-size: .85rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
-  .artist-body p { color: var(--muted); font-size: .93rem; margin: 10px 0 14px; }
+  #artists { background: linear-gradient(180deg, var(--bg), var(--bg-2) 30%, var(--bg-2) 70%, var(--bg)); }
+  .artist { border: 1px solid var(--line); background: var(--card); overflow: hidden; transition: border-color .35s, transform .35s; }
+  .artist:hover { border-color: var(--gold-dim); transform: translateY(-5px); }
+  .artist-img { aspect-ratio: 1; display: grid; place-items: center; position: relative; overflow: hidden; }
+  .artist-img svg { width: 58%; position: relative; z-index: 1; filter: drop-shadow(0 0 18px rgba(0,0,0,.8)); }
+  .artist-img::after { content: attr(data-sigil); position: absolute; bottom: 14px; font-family: "Cinzel", serif; letter-spacing: .4em; font-size: .7rem; color: rgba(232,223,207,.6); }
+  .artist-body { padding: 26px; }
+  .artist-body h3 { font-size: 1.5rem; }
+  .artist-body .role { color: var(--blood-hi); font-family: "Cinzel", serif; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; }
+  .artist-body p { color: var(--muted); margin: 10px 0 16px; }
   .tags { display: flex; gap: 8px; flex-wrap: wrap; }
-  .tags span { font-size: .75rem; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; color: var(--muted); }
+  .tags span { font-family: "Cinzel", serif; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--line); padding: 5px 12px; color: var(--gold-dim); }
 
   /* Gallery */
-  .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px; }
-  .filters button { background: transparent; border: 1px solid var(--line); color: var(--muted); padding: 8px 18px; border-radius: 999px; cursor: pointer; font: inherit; font-size: .88rem; transition: all .2s; }
-  .filters button.active, .filters button:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
-  .piece { aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; position: relative; overflow: hidden; transition: transform .3s, opacity .3s; }
-  .piece:hover { transform: scale(1.03); }
-  .piece svg { width: 62%; height: 62%; }
-  .piece figcaption { position: absolute; inset: auto 0 0 0; padding: 10px 14px; font-size: .78rem; background: linear-gradient(transparent, rgba(0,0,0,.85)); color: var(--text); opacity: 0; transition: opacity .25s; }
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 36px; justify-content: center; }
+  .filters button { background: transparent; border: 1px solid var(--line); color: var(--muted); padding: 9px 20px; cursor: pointer; font-family: "Cinzel", serif; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; transition: all .25s; }
+  .filters button.active, .filters button:hover { background: var(--blood); color: #f6e9d4; border-color: var(--blood-hi); }
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
+  .piece { aspect-ratio: 1; border: 1px solid var(--line); background: radial-gradient(circle at 50% 40%, #1d1522, #0b090e 75%); display: grid; place-items: center; position: relative; overflow: hidden; transition: transform .4s, border-color .4s; }
+  .piece:hover { transform: scale(1.03); border-color: var(--gold-dim); }
+  .piece svg { width: 64%; height: 64%; transition: filter .4s; }
+  .piece:hover svg { filter: drop-shadow(0 0 10px rgba(196,42,53,.6)); }
+  .piece figcaption { position: absolute; inset: auto 0 0 0; padding: 12px 14px; font-style: italic; font-size: .95rem; background: linear-gradient(transparent, rgba(0,0,0,.9)); color: var(--text); opacity: 0; transition: opacity .3s; text-align: center; }
   .piece:hover figcaption { opacity: 1; }
   .piece.hide { display: none; }
 
   /* Process */
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 48px; counter-reset: step; }
-  .step { border-top: 2px solid var(--line); padding-top: 22px; }
-  .step::before { counter-increment: step; content: "0" counter(step); font-family: "Bebas Neue"; font-size: 2.6rem; color: var(--accent); }
-  .step h3 { font-size: 1.5rem; margin: 6px 0 8px; }
-  .step p { color: var(--muted); font-size: .93rem; }
-  .pricing { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .price { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
-  .price strong { font-family: "Bebas Neue"; font-size: 2.6rem; display: block; color: var(--accent-2); }
-  .price p { color: var(--muted); font-size: .9rem; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; margin-top: 56px; counter-reset: step; }
+  .step { border-top: 1px solid var(--gold-dim); padding-top: 22px; position: relative; }
+  .step::after { content: "◆"; position: absolute; top: -9px; left: 0; color: var(--blood-hi); font-size: .9rem; }
+  .step::before { counter-increment: step; content: counter(step, upper-roman); font-family: "Cinzel Decorative", serif; font-size: 2.2rem; color: var(--blood-hi); display: block; }
+  .step h3 { font-size: 1.2rem; margin: 6px 0 8px; color: var(--gold); }
+  .step p { color: var(--muted); }
+  .pricing { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .price { text-align: center; }
+  .price .eyebrow { justify-content: center; }
+  .price strong { font-family: "Cinzel", serif; font-size: 2.3rem; display: block; color: var(--text); margin-bottom: 6px; }
+  .price p { color: var(--muted); }
 
   /* Reviews */
-  #reviews { background: var(--bg-2); }
-  blockquote { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
-  blockquote .stars { color: var(--accent-2); letter-spacing: 3px; }
-  blockquote p { margin: 12px 0 16px; font-size: .98rem; }
-  blockquote cite { color: var(--muted); font-style: normal; font-size: .85rem; }
+  #reviews { background: linear-gradient(180deg, var(--bg), var(--bg-2) 30%, var(--bg-2) 70%, var(--bg)); }
+  blockquote { border: 1px solid var(--line); background: var(--card); padding: 32px 30px; position: relative; }
+  blockquote::before { content: "\201C"; position: absolute; top: -8px; right: 22px; font-family: "Cinzel Decorative", serif; font-size: 5rem; color: rgba(158,27,37,.4); line-height: 1; }
+  blockquote .stars { color: var(--gold); letter-spacing: 4px; }
+  blockquote p { margin: 14px 0 18px; font-style: italic; font-size: 1.15rem; }
+  blockquote cite { color: var(--gold-dim); font-style: normal; font-family: "Cinzel", serif; font-size: .74rem; letter-spacing: .15em; text-transform: uppercase; }
 
   /* FAQ */
-  .faq { max-width: 820px; margin-top: 36px; }
-  details { border-bottom: 1px solid var(--line); padding: 20px 0; }
-  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
-  summary::after { content: "+"; color: var(--accent); font-size: 1.4rem; line-height: 1; transition: transform .2s; }
+  .faq { max-width: 820px; margin: 44px auto 0; }
+  details { border-bottom: 1px solid var(--line); padding: 22px 0; }
+  summary { cursor: pointer; font-family: "Cinzel", serif; font-size: 1.02rem; letter-spacing: .04em; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "✠"; color: var(--blood-hi); font-size: 1.1rem; transition: transform .3s; }
+  details[open] summary { color: var(--gold); }
   details[open] summary::after { transform: rotate(45deg); }
   details p { color: var(--muted); margin-top: 12px; }
 
   /* Booking */
-  .book-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: start; }
-  .info-list { list-style: none; margin-top: 28px; display: grid; gap: 22px; }
-  .info-list li { display: flex; gap: 16px; }
-  .info-list strong { display: block; }
-  .info-list span { color: var(--muted); font-size: .95rem; }
-  .hours { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .92rem; }
-  .hours td { padding: 4px 0; color: var(--muted); }
+  .book-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start; }
+  .info-list { list-style: none; margin-top: 32px; display: grid; gap: 26px; }
+  .info-list li { display: flex; gap: 22px; align-items: flex-start; }
+  .info-list strong { display: block; font-family: "Cinzel", serif; font-weight: 400; letter-spacing: .1em; color: var(--gold); font-size: .9rem; text-transform: uppercase; }
+  .info-list span { color: var(--muted); }
+  .hours { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  .hours td { padding: 3px 0; color: var(--muted); }
   .hours td:last-child { text-align: right; color: var(--text); }
-  form { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 34px; display: grid; gap: 16px; }
+  form { background: linear-gradient(180deg, var(--card), #0d0a10); border: 1px solid var(--gold-dim); outline: 1px solid var(--line); outline-offset: 6px; padding: 38px; display: grid; gap: 18px; }
+  .form-title { font-family: "Cinzel Decorative", serif; font-size: 1.4rem; color: var(--gold); text-align: center; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  label { font-size: .82rem; color: var(--muted); display: grid; gap: 6px; }
-  input, select, textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; color: var(--text); font: inherit; font-size: .95rem; }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
-  textarea { min-height: 110px; resize: vertical; }
-  .check { display: flex; gap: 10px; align-items: center; font-size: .85rem; }
-  .form-msg { display: none; padding: 14px; border-radius: 10px; background: rgba(224,164,88,.12); color: var(--accent-2); font-size: .92rem; }
-  .map { margin-top: 28px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); height: 220px; }
-  .map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) invert(.9) contrast(.9); }
+  label { font-family: "Cinzel", serif; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: grid; gap: 8px; }
+  input, select, textarea { background: #07060a; border: 1px solid var(--line); padding: 12px 14px; color: var(--text); font-family: "Cormorant Garamond", serif; font-size: 1.08rem; letter-spacing: 0; text-transform: none; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blood-hi); box-shadow: 0 0 0 3px rgba(158,27,37,.2); }
+  textarea { min-height: 120px; resize: vertical; }
+  .check { display: flex; gap: 10px; align-items: center; font-family: "Cormorant Garamond", serif; font-size: 1rem; letter-spacing: 0; text-transform: none; }
+  .check input { accent-color: var(--blood); }
+  .form-msg { display: none; padding: 14px; border: 1px solid var(--gold-dim); background: rgba(201,164,92,.08); color: var(--gold); font-style: italic; }
+  .map { margin-top: 32px; overflow: hidden; border: 1px solid var(--line); height: 220px; }
+  .map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) invert(.92) sepia(.35) hue-rotate(300deg) contrast(.9) brightness(.8); }
 
-  footer { border-top: 1px solid var(--line); padding: 40px 0; color: var(--muted); font-size: .85rem; }
-  .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
-  .socials { display: flex; gap: 18px; }
-  .socials a:hover { color: var(--text); }
+  footer { border-top: 1px solid var(--line); padding: 48px 0; color: var(--muted); font-size: .95rem; text-align: center; }
+  .foot { display: grid; gap: 18px; justify-items: center; }
+  .socials { display: flex; gap: 26px; font-family: "Cinzel", serif; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
+  .socials a:hover { color: var(--gold); }
 
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
-  .reveal.in { opacity: 1; transform: none; }
+  .reveal { opacity: 0; transform: translateY(26px); filter: blur(4px); transition: opacity .9s, transform .9s, filter .9s; }
+  .reveal.in { opacity: 1; transform: none; filter: none; }
 
   @media (max-width: 900px) {
+    .hero { min-height: auto; padding-bottom: 80px; }
+    .hero-stats { gap: 28px; }
     .hero-grid, .book-grid { grid-template-columns: 1fr; }
-    .hero-art { width: 100%; max-width: 380px; margin: 0 auto; }
+    .hero-art { width: 100%; max-width: 360px; margin: 0 auto 40px; }
     .grid-3, .pricing { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr 1fr; }
     .gallery { grid-template-columns: repeat(2, 1fr); }
-    .nav ul { position: fixed; top: 76px; left: 0; right: 0; flex-direction: column; background: var(--bg); padding: 28px; gap: 22px; border-bottom: 1px solid var(--line); transform: translateY(-140%); transition: transform .3s; }
+    .nav ul { position: fixed; top: 80px; left: 0; right: 0; flex-direction: column; background: var(--bg); padding: 30px; gap: 24px; border-bottom: 1px solid var(--gold-dim); transform: translateY(-140%); transition: transform .35s; }
     .nav ul.open { transform: none; }
     .menu-toggle { display: block; }
   }
-  @media (max-width: 560px) { .row, .steps { grid-template-columns: 1fr; } section { padding: 72px 0; } }
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+  @media (max-width: 560px) { .row, .steps { grid-template-columns: 1fr; } section { padding: 80px 0; } form { padding: 26px; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; filter: none; } #embers { display: none; } }
 </style>
 </head>
 <body>
@@ -177,14 +226,14 @@
 <header id="top">
   <nav class="wrap nav" aria-label="Main">
     <a href="#" class="logo">
-      <svg width="30" height="30" viewBox="0 0 40 40" fill="none" stroke="#c8553d" stroke-width="2.5"><path d="M4 34 L16 10 L22 22 L27 14 L36 34 Z"/><circle cx="29" cy="7" r="3"/></svg>
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="#c9a45c" stroke-width="1.6" stroke-linejoin="round"><path d="M20 3 L23 15 L20 37 L17 15 Z" fill="#9e1b25" stroke="#c42a35"/><path d="M10 15 H30 M20 3 V0"/><circle cx="20" cy="20" r="14" stroke-dasharray="2 3"/></svg>
       Wasatch <span>Ink</span>
     </a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     <ul>
       <li><a href="#styles">Styles</a></li>
       <li><a href="#artists">Artists</a></li>
-      <li><a href="#gallery">Work</a></li>
+      <li><a href="#gallery">Grimoire</a></li>
       <li><a href="#process">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#book" class="btn btn-primary">Book Now</a></li>
@@ -194,36 +243,62 @@
 
 <main>
   <section class="hero">
+    <canvas id="embers" aria-hidden="true"></canvas>
+    <div class="fog" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">Custom Tattoo Studio · Salt Lake City, Utah</span>
-        <h1>Art that lasts <em>a lifetime</em></h1>
-        <p class="lead">Custom tattoos drawn just for you by artists who care about clean lines and good healing. Private studio in the heart of SLC, a short walk from TRAX. Walk-ins Thursday to Sunday.</p>
+        <span class="eyebrow">Dark Art Tattoo Studio · Salt Lake City</span>
+        <h1>Legends Etched in Ink <em>Bound for Eternity</em></h1>
+        <p class="lead">Dragons, skulls, cursed blades and old-world ornament, drawn by hand for you alone. A private studio in the shadow of the Wasatch, a short walk from TRAX. Walk-ins Thursday to Sunday.</p>
         <div class="hero-ctas">
-          <a href="#book" class="btn btn-primary">Book a Consultation</a>
-          <a href="#gallery" class="btn btn-ghost">See Our Work</a>
+          <a href="#book" class="btn btn-primary">Summon a Consultation</a>
+          <a href="#gallery" class="btn btn-ghost">Open the Grimoire</a>
         </div>
         <div class="hero-stats">
-          <div><strong>12+</strong><small>Years in SLC</small></div>
-          <div><strong>8,000+</strong><small>Tattoos done</small></div>
+          <div><strong>12+</strong><small>Years in the dark arts</small></div>
+          <div><strong>8,000+</strong><small>Marks made</small></div>
           <div><strong>4.9 ★</strong><small>600+ reviews</small></div>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 200 240" fill="none" stroke="#ece6dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Mountains (Wasatch) -->
-          <path d="M20 170 L70 95 L95 130 L125 75 L180 170" stroke="#e0a458"/>
-          <path d="M60 110 L70 95 L80 110 M115 90 L125 75 L136 92" stroke="#e0a458"/>
-          <!-- Sun -->
-          <circle cx="100" cy="60" r="22" stroke="#c8553d"/>
-          <path d="M100 28v-10 M100 102v6 M68 60h-10 M142 60h-10 M77 37l-7-7 M123 37l7-7" stroke="#c8553d"/>
-          <!-- Rose -->
-          <path d="M100 205 c-16 0 -24 -12 -18 -24 c6 -12 30 -12 36 0 c6 12 -2 24 -18 24z"/>
-          <path d="M92 190 c4 -8 14 -8 18 0 M95 196 c3 4 8 4 11 0"/>
-          <path d="M84 192 c-18 2 -28 -6 -32 -16 c12 0 22 4 30 10 M116 192 c18 2 28 -6 32 -16 c-12 0 -22 4 -30 10"/>
-          <path d="M20 170 h160" stroke-dasharray="2 6"/>
-          <!-- Banner -->
-          <path d="M40 222 h120 l-8 8 l8 8 h-120 l8 -8z" stroke="#c8553d"/>
+        <svg viewBox="0 0 200 250" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Blood moon -->
+          <circle class="glow" cx="100" cy="62" r="30" fill="rgba(158,27,37,.35)" stroke="#c42a35" stroke-width="1.4"/>
+          <circle cx="100" cy="62" r="38" stroke="#8a6d36" stroke-width=".8" stroke-dasharray="1 4"/>
+          <!-- Runic ring -->
+          <g stroke="#8a6d36" stroke-width="1">
+            <path d="M100 16v6 M146 62h-6 M54 62h6 M68 30l4 4 M132 30l-4 4"/>
+          </g>
+          <!-- Peaks -->
+          <path d="M10 160 L52 104 L72 128 L100 86 L128 124 L148 102 L190 160" stroke="#4b2a5e" stroke-width="1.4"/>
+          <!-- Sword -->
+          <g stroke="#c9a45c" stroke-width="1.6">
+            <path d="M100 92 L106 100 L104 196 L100 204 L96 196 L94 100 Z" fill="rgba(201,164,92,.08)"/>
+            <path d="M100 100 V194" stroke-width=".8"/>
+            <path d="M72 92 C80 86 90 90 100 92 C110 90 120 86 128 92 C120 96 110 96 100 96 C90 96 80 96 72 92 Z" fill="#15111a"/>
+            <path d="M96 96 L96 84 M104 96 L104 84 M96 84 H104"/>
+            <path d="M100 84 V70"/>
+            <circle cx="100" cy="66" r="5" fill="#9e1b25" stroke="#c42a35"/>
+          </g>
+          <!-- Dragon wings wrapped around blade -->
+          <g stroke="#e8dfcf" stroke-width="1.3">
+            <path d="M94 128 C70 110 44 112 26 126 C40 126 46 132 48 140 C56 134 62 136 66 144 C72 138 80 140 84 148 C86 140 90 134 94 132"/>
+            <path d="M106 128 C130 110 156 112 174 126 C160 126 154 132 152 140 C144 134 138 136 134 144 C128 138 120 140 116 148 C114 140 110 134 106 132"/>
+            <path d="M48 140 L62 124 M66 144 L74 128 M84 148 L86 134 M152 140 L138 124 M134 144 L126 128 M116 148 L114 134" stroke-width=".7"/>
+            <!-- Serpent coil -->
+            <path d="M106 150 C126 154 126 168 100 170 C74 172 74 186 100 188 C118 190 120 200 108 206"/>
+            <path d="M108 206 L114 212 L104 212 Z" fill="#9e1b25" stroke="#c42a35"/>
+          </g>
+          <!-- Skull -->
+          <g stroke="#e8dfcf" stroke-width="1.3" transform="translate(0 4)">
+            <path d="M84 218 C84 204 116 204 116 218 C116 226 112 228 110 230 V236 H90 V230 C88 228 84 226 84 218 Z" fill="#0c0a0f"/>
+            <circle cx="93" cy="219" r="3.4" fill="#9e1b25" stroke="none"/>
+            <circle cx="107" cy="219" r="3.4" fill="#9e1b25" stroke="none"/>
+            <path d="M100 223 L98 228 H102 Z M94 236 V232 M100 236 V232 M106 236 V232" stroke-width=".9"/>
+          </g>
+          <!-- Rose thorns -->
+          <path d="M40 220 C60 210 70 226 84 222 M160 220 C140 210 130 226 116 222" stroke="#9e1b25" stroke-width="1.2"/>
+          <path d="M52 214 l-3 -5 M64 218 l2 -5 M148 214 l3 -5 M136 218 l-2 -5" stroke="#9e1b25" stroke-width=".9"/>
         </svg>
       </div>
     </div>
@@ -231,104 +306,114 @@
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>Fine Line</span><span>Blackwork</span><span>American Traditional</span><span>Neo-Traditional</span><span>Color Realism</span><span>Japanese</span><span>Cover-Ups</span><span>Lettering</span>
-      <span>Fine Line</span><span>Blackwork</span><span>American Traditional</span><span>Neo-Traditional</span><span>Color Realism</span><span>Japanese</span><span>Cover-Ups</span><span>Lettering</span>
+      <span>Dark Fantasy</span><span>Blackwork</span><span>Dragons &amp; Beasts</span><span>Gothic Script</span><span>Occult Ornament</span><span>Black &amp; Grey Realism</span><span>Cover-Ups</span><span>Neo-Traditional</span>
+      <span>Dark Fantasy</span><span>Blackwork</span><span>Dragons &amp; Beasts</span><span>Gothic Script</span><span>Occult Ornament</span><span>Black &amp; Grey Realism</span><span>Cover-Ups</span><span>Neo-Traditional</span>
     </div>
   </div>
 
   <section id="styles">
-    <div class="wrap">
-      <span class="eyebrow">What we do</span>
-      <h2>Every style, done right</h2>
-      <p class="lead">From a tiny first tattoo to a full sleeve, we draw every piece from scratch around your idea and your body.</p>
-      <div class="grid-3">
-        <div class="card reveal"><div class="icon">✒</div><h3>Fine Line &amp; Micro</h3><p>Delicate botanicals, script and minimal designs made to heal crisp and age well.</p></div>
-        <div class="card reveal"><div class="icon">◆</div><h3>Blackwork &amp; Ornamental</h3><p>Bold geometry, dotwork, mandalas and heavy black that stands out from across the room.</p></div>
-        <div class="card reveal"><div class="icon">⚓</div><h3>Traditional</h3><p>American and neo-traditional flash and custom pieces: bold lines and bright color that last.</p></div>
-        <div class="card reveal"><div class="icon">◉</div><h3>Color &amp; Realism</h3><p>Portraits, wildlife and photo-real pieces with smooth blends and deep contrast.</p></div>
-        <div class="card reveal"><div class="icon">↻</div><h3>Cover-Ups &amp; Reworks</h3><p>Regret a tattoo? We specialize in clever cover-ups and bringing faded work back to life.</p></div>
-        <div class="card reveal"><div class="icon">✧</div><h3>Piercing</h3><p>APP-standard piercing with implant-grade titanium and gold jewelry. Ages 18+ or with a guardian.</p></div>
+    <div class="wrap center">
+      <span class="eyebrow">Our Craft</span>
+      <h2>Styles of the Old Ways</h2>
+      <p class="lead">From a single rune to a full mythic sleeve, every piece is drawn from scratch around your tale and your body.</p>
+      <div class="grid-3" style="text-align:left">
+        <div class="card reveal"><div class="icon"><span>🜏</span></div><h3>Dark Fantasy</h3><p>Dragons, wraiths, knights and forsaken castles. Epic scenes built to flow with your body.</p></div>
+        <div class="card reveal"><div class="icon"><span>◆</span></div><h3>Blackwork &amp; Occult</h3><p>Sacred geometry, sigils, dotwork and heavy black that reads like a spellbook page.</p></div>
+        <div class="card reveal"><div class="icon"><span>☠</span></div><h3>Black &amp; Grey Realism</h3><p>Skulls, reapers, ravens and portraits with smooth shading and deep, haunting contrast.</p></div>
+        <div class="card reveal"><div class="icon"><span>✒</span></div><h3>Gothic Script</h3><p>Blackletter, old-world lettering and fine-line verses that heal crisp and age well.</p></div>
+        <div class="card reveal"><div class="icon"><span>↻</span></div><h3>Cover-Ups &amp; Reworks</h3><p>Banish an old mistake. Dark styles make the best cover-ups, and faded work can rise again.</p></div>
+        <div class="card reveal"><div class="icon"><span>✧</span></div><h3>Piercing</h3><p>APP-standard piercing with implant-grade titanium and gold. Ages 18+ or with a guardian.</p></div>
       </div>
     </div>
   </section>
 
   <section id="artists">
-    <div class="wrap">
-      <span class="eyebrow">The crew</span>
-      <h2>Meet the artists</h2>
-      <p class="lead">Licensed, bloodborne-pathogen certified, and obsessed with their craft.</p>
-      <div class="grid-3">
+    <div class="wrap center">
+      <span class="eyebrow">The Coven</span>
+      <h2>Meet the Artists</h2>
+      <p class="lead">Licensed, bloodborne-pathogen certified, and devoted to their craft.</p>
+      <div class="grid-3" style="text-align:left">
         <article class="artist reveal">
-          <div class="artist-img" style="background:linear-gradient(135deg,#c8553d,#5a1f14)">MR</div>
-          <div class="artist-body"><span class="role">Owner · Traditional</span><h3>Marisol Reyes</h3><p>Founded the shop in 2014 after a decade on the road. Known for bold neo-traditional animals and Wasatch landscapes.</p><div class="tags"><span>Neo-Trad</span><span>Color</span><span>Cover-Ups</span></div></div>
+          <div class="artist-img" data-sigil="M · R" style="background:radial-gradient(circle at 50% 40%, #5e0d14, #0b090e 75%)">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#e8dfcf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M50 20c-14 0-24 10-22 24 1 8 6 12 10 14v10h24V58c4-2 9-6 10-14 2-14-8-24-22-24z"/><circle cx="41" cy="42" r="5" fill="#c42a35" stroke="none"/><circle cx="59" cy="42" r="5" fill="#c42a35" stroke="none"/><path d="M50 50l-3 6h6zM43 68v-5M50 68v-5M57 68v-5"/><path d="M20 30c4-10 10-14 16-14M80 30c-4-10-10-14-16-14" stroke="#c9a45c"/></svg>
+          </div>
+          <div class="artist-body"><span class="role">Founder · Dark Neo-Trad</span><h3>Marisol Reyes</h3><p>Opened the doors in 2014 after a decade on the road. Known for bold beasts, skulls in bloom and Wasatch peaks under a blood moon.</p><div class="tags"><span>Neo-Trad</span><span>Color</span><span>Cover-Ups</span></div></div>
         </article>
         <article class="artist reveal">
-          <div class="artist-img" style="background:linear-gradient(135deg,#3a3632,#0e0d0c)">DK</div>
-          <div class="artist-body"><span class="role">Blackwork · Geometric</span><h3>Dane Kowalski</h3><p>Precise dotwork, sacred geometry and big blackout projects. Booking sleeves and back pieces now.</p><div class="tags"><span>Blackwork</span><span>Dotwork</span><span>Large Scale</span></div></div>
+          <div class="artist-img" data-sigil="D · K" style="background:radial-gradient(circle at 50% 40%, #2a1f30, #0b090e 75%)">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#e8dfcf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="32"/><path d="M50 18L77.7 66H22.3z"/><path d="M50 82L22.3 34h55.4z" stroke="#c9a45c"/><circle cx="50" cy="50" r="6" fill="#9e1b25" stroke="#c42a35"/></svg>
+          </div>
+          <div class="artist-body"><span class="role">Blackwork · Occult</span><h3>Dane Kowalski</h3><p>Sigils, dotwork, sacred geometry and big blackout projects. Booking sleeves and back pieces now.</p><div class="tags"><span>Blackwork</span><span>Dotwork</span><span>Large Scale</span></div></div>
         </article>
         <article class="artist reveal">
-          <div class="artist-img" style="background:linear-gradient(135deg,#e0a458,#7a4a1c)">AL</div>
-          <div class="artist-body"><span class="role">Fine Line · Script</span><h3>Ava Lindqvist</h3><p>Single-needle florals, delicate lettering and tiny details. Perfect for first tattoos and matching sets.</p><div class="tags"><span>Fine Line</span><span>Floral</span><span>Lettering</span></div></div>
+          <div class="artist-img" data-sigil="A · L" style="background:radial-gradient(circle at 50% 40%, #3b2a14, #0b090e 75%)">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#e8dfcf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 18v64"/><path d="M50 30c-18-16-34-6-30 8 4 14 20 12 30 0M50 30c18-16 34-6 30 8-4 14-20 12-30 0M50 52c-12 4-20 16-12 24 6 4 12-10 12-24M50 52c12 4 20 16 12 24-6 4-12-10-12-24"/><path d="M50 10l3 6-3 3-3-3z" fill="#c9a45c" stroke="#c9a45c"/><circle cx="34" cy="36" r="3" stroke="#c42a35"/><circle cx="66" cy="36" r="3" stroke="#c42a35"/></svg>
+          </div>
+          <div class="artist-body"><span class="role">Fine Line · Gothic Script</span><h3>Ava Lindqvist</h3><p>Single-needle moths, poison florals and delicate blackletter. Perfect for first marks and matching sets.</p><div class="tags"><span>Fine Line</span><span>Botanical</span><span>Lettering</span></div></div>
         </article>
       </div>
     </div>
   </section>
 
   <section id="gallery">
-    <div class="wrap">
-      <span class="eyebrow">Portfolio</span>
-      <h2>Recent work</h2>
-      <p class="lead">A taste of what's left the chair lately. Follow us on Instagram for daily posts.</p>
+    <div class="wrap center">
+      <span class="eyebrow">The Grimoire</span>
+      <h2>Recent Work</h2>
+      <p class="lead">Pages torn from our book of recent work. Follow us on Instagram for new marks daily.</p>
       <div class="filters" role="group" aria-label="Filter gallery">
         <button class="active" data-filter="all">All</button>
-        <button data-filter="fine">Fine Line</button>
+        <button data-filter="fantasy">Dark Fantasy</button>
         <button data-filter="black">Blackwork</button>
-        <button data-filter="trad">Traditional</button>
+        <button data-filter="fine">Fine Line</button>
       </div>
       <div class="gallery" id="gallery-grid"></div>
     </div>
   </section>
 
+  <div class="divider" aria-hidden="true">✠</div>
+
   <section id="process">
     <div class="wrap">
-      <span class="eyebrow">How it works</span>
-      <h2>From idea to ink</h2>
+      <div class="center">
+        <span class="eyebrow">The Ritual</span>
+        <h2>From Vision to Ink</h2>
+      </div>
       <div class="steps">
-        <div class="step reveal"><h3>Send your idea</h3><p>Fill out the booking form with your concept, placement, size and any reference photos.</p></div>
-        <div class="step reveal"><h3>Consultation</h3><p>Free 15-minute chat in person or by video to fine-tune the design and give a quote.</p></div>
-        <div class="step reveal"><h3>Deposit &amp; design</h3><p>A $100 deposit holds your date and goes toward the final price. Your artist draws your piece.</p></div>
-        <div class="step reveal"><h3>Tattoo day</h3><p>Review the drawing, make tweaks, then get tattooed. You leave with aftercare and a follow-up check.</p></div>
+        <div class="step reveal"><h3>Share your vision</h3><p>Fill out the booking form with your idea, placement, size and any reference images.</p></div>
+        <div class="step reveal"><h3>Consultation</h3><p>A free 15-minute chat, in person or by video, to shape the design and give a quote.</p></div>
+        <div class="step reveal"><h3>Deposit &amp; drawing</h3><p>A $100 deposit holds your date and goes toward the final price. Your artist draws your piece.</p></div>
+        <div class="step reveal"><h3>The marking</h3><p>Review the drawing, make tweaks, then get tattooed. You leave with aftercare and a follow-up check.</p></div>
       </div>
       <div class="pricing">
-        <div class="price reveal"><span class="eyebrow">Small &amp; flash</span><strong>From $100</strong><p>Shop minimum. Small fine-line pieces, lettering and walk-in flash.</p></div>
-        <div class="price reveal"><span class="eyebrow">Hourly custom</span><strong>$160 / hr</strong><p>Most custom work. Your artist will estimate the hours at your consult.</p></div>
-        <div class="price reveal"><span class="eyebrow">Full day</span><strong>$1,000</strong><p>Up to 7 hours for sleeves, back pieces and other large projects.</p></div>
+        <div class="price card reveal"><span class="eyebrow">Flash &amp; small</span><strong>From $100</strong><p>Shop minimum. Small pieces, script and walk-in flash.</p></div>
+        <div class="price card reveal"><span class="eyebrow">Hourly custom</span><strong>$160 / hr</strong><p>Most custom work. Your artist will estimate the hours at your consult.</p></div>
+        <div class="price card reveal"><span class="eyebrow">Full day</span><strong>$1,000</strong><p>Up to 7 hours for sleeves, back pieces and other epic projects.</p></div>
       </div>
     </div>
   </section>
 
   <section id="reviews">
-    <div class="wrap">
-      <span class="eyebrow">Kind words</span>
-      <h2>What clients say</h2>
-      <div class="grid-3">
-        <blockquote class="reveal"><div class="stars">★★★★★</div><p>"Ava turned my grandma's handwriting into the most delicate little tattoo. Healed perfectly. The shop is spotless and the vibe is so welcoming."</p><cite>Jess T., Sugar House</cite></blockquote>
-        <blockquote class="reveal"><div class="stars">★★★★★</div><p>"Dane finished my blackwork sleeve over four sessions. Insane linework, and he was patient with every change I asked for. Best shop in Salt Lake."</p><cite>Marcus L., Millcreek</cite></blockquote>
-        <blockquote class="reveal"><div class="stars">★★★★★</div><p>"Marisol covered a terrible tattoo from my twenties with a fox in the mountains. Nobody can tell anything was under it. Worth every penny."</p><cite>Dana R., Ogden</cite></blockquote>
+    <div class="wrap center">
+      <span class="eyebrow">Tales from the Chair</span>
+      <h2>What Clients Say</h2>
+      <div class="grid-3" style="text-align:left">
+        <blockquote class="reveal"><div class="stars">★★★★★</div><p>"Ava turned my grandma's handwriting into a tiny moth with a gothic verse. Healed perfectly. The shop is spotless and the whole place feels like stepping into a castle."</p><cite>Jess T. · Sugar House</cite></blockquote>
+        <blockquote class="reveal"><div class="stars">★★★★★</div><p>"Dane finished my occult blackwork sleeve over four sessions. Insane linework, and he was patient with every change I asked for. Best shop in Salt Lake."</p><cite>Marcus L. · Millcreek</cite></blockquote>
+        <blockquote class="reveal"><div class="stars">★★★★★</div><p>"Marisol buried a terrible tattoo from my twenties under a dragon coiled around a sword. Nobody can tell anything was under it. Worth every penny."</p><cite>Dana R. · Ogden</cite></blockquote>
       </div>
     </div>
   </section>
 
   <section id="faq">
-    <div class="wrap">
-      <span class="eyebrow">Good to know</span>
+    <div class="wrap center">
+      <span class="eyebrow">Ancient Knowledge</span>
       <h2>FAQ</h2>
-      <div class="faq">
+      <div class="faq" style="text-align:left">
         <details><summary>How old do I have to be?</summary><p>Utah law requires you to be 18 to get tattooed on your own. Under-18 tattoos need a parent or legal guardian present with ID and written consent. Everyone needs a valid government photo ID.</p></details>
         <details><summary>Do you take walk-ins?</summary><p>Yes, Thursday to Sunday from noon, first come, first served, for small pieces and flash. Larger custom work is by appointment.</p></details>
         <details><summary>How do deposits work?</summary><p>A $100 non-refundable deposit holds your appointment and comes off the final price. You can move your date once with 48 hours' notice.</p></details>
         <details><summary>How should I prepare for my appointment?</summary><p>Get a good night's sleep, eat a full meal, drink water, and skip alcohol for 24 hours. Wear clothes that give easy access to the placement.</p></details>
-        <details><summary>How do I take care of my new tattoo?</summary><p>Keep it clean, wash gently with unscented soap 2–3 times a day, apply a thin layer of unscented lotion, and keep it out of the sun, pools and hot tubs for two weeks. Free touch-ups within 90 days.</p></details>
+        <details><summary>How do I care for my new tattoo?</summary><p>Keep it clean, wash gently with unscented soap 2–3 times a day, apply a thin layer of unscented lotion, and keep it out of the sun, pools and hot tubs for two weeks. Free touch-ups within 90 days.</p></details>
         <details><summary>What forms of payment do you take?</summary><p>Cash, all major cards, Apple Pay and Google Pay. Gift cards are available in the shop and online.</p></details>
       </div>
     </div>
@@ -337,14 +422,14 @@
   <section id="book">
     <div class="wrap book-grid">
       <div>
-        <span class="eyebrow">Get tattooed</span>
-        <h2>Book your session</h2>
-        <p class="lead">Tell us about your idea and we'll get back to you within 2 business days.</p>
+        <span class="eyebrow">Enter the Studio</span>
+        <h2>Book Your Session</h2>
+        <p class="lead">Tell us your vision and we'll answer within 2 business days.</p>
         <ul class="info-list">
-          <li><div class="icon">⌂</div><div><strong>Studio</strong><span>245 S Main St, Salt Lake City, UT 84111</span></div></li>
-          <li><div class="icon">☎</div><div><strong>Call or text</strong><span><a href="tel:+18015550142">(801) 555-0142</a></span></div></li>
-          <li><div class="icon">✉</div><div><strong>Email</strong><span><a href="mailto:hello@wasatchink.com">hello@wasatchink.com</a></span></div></li>
-          <li><div class="icon">◷</div><div style="flex:1"><strong>Hours</strong>
+          <li><div class="icon"><span>⌂</span></div><div><strong>The Studio</strong><span>245 S Main St, Salt Lake City, UT 84111</span></div></li>
+          <li><div class="icon"><span>☎</span></div><div><strong>Call or text</strong><span><a href="tel:+18015550142">(801) 555-0142</a></span></div></li>
+          <li><div class="icon"><span>✉</span></div><div><strong>Email</strong><span><a href="mailto:hello@wasatchink.com">hello@wasatchink.com</a></span></div></li>
+          <li><div class="icon"><span>☾</span></div><div style="flex:1"><strong>Hours</strong>
             <table class="hours">
               <tr><td>Mon – Tue</td><td>Closed</td></tr>
               <tr><td>Wed</td><td>12pm – 8pm</td></tr>
@@ -358,6 +443,7 @@
       </div>
 
       <form id="booking-form" novalidate>
+        <div class="form-title">Request an Appointment</div>
         <div class="row">
           <label>Name<input name="name" required autocomplete="name"></label>
           <label>Email<input name="email" type="email" required autocomplete="email"></label>
@@ -374,7 +460,7 @@
             <select name="size"><option>Small (under 3")</option><option>Medium (3–6")</option><option>Large (6"+)</option><option>Sleeve / back piece</option></select>
           </label>
         </div>
-        <label>Describe your idea<textarea name="idea" required placeholder="Style, subject, colors, anything that inspires you…"></textarea></label>
+        <label>Describe your vision<textarea name="idea" required placeholder="Creatures, symbols, mood, colors, the story behind it…"></textarea></label>
         <label class="check"><input type="checkbox" name="age" required> I am 18 or older, or will bring a parent or guardian.</label>
         <button type="submit" class="btn btn-primary">Send Request</button>
         <div class="form-msg" role="status" aria-live="polite"></div>
@@ -385,7 +471,8 @@
 
 <footer>
   <div class="wrap foot">
-    <div class="logo" style="font-size:1.3rem">Wasatch <span>Ink</span> Collective</div>
+    <div class="divider" aria-hidden="true">✠</div>
+    <div class="logo" style="font-size:1.2rem">Wasatch <span>Ink</span> Collective</div>
     <div class="socials"><a href="#" aria-label="Instagram">Instagram</a><a href="#" aria-label="TikTok">TikTok</a><a href="#" aria-label="Facebook">Facebook</a></div>
     <div>© <span id="year"></span> Wasatch Ink Collective · Licensed by Salt Lake County Health Dept.</div>
   </div>
@@ -403,25 +490,49 @@
   });
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
 
+  // Embers rising in the hero
+  (() => {
+    const c = document.getElementById('embers');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = c.getContext('2d');
+    let w, h, parts = [];
+    const size = () => { w = c.width = c.offsetWidth; h = c.height = c.offsetHeight; };
+    size(); addEventListener('resize', size);
+    const spawn = () => ({ x: Math.random() * w, y: h + 10, r: Math.random() * 1.8 + .4, vy: Math.random() * .6 + .25, vx: (Math.random() - .5) * .3, life: 1, hue: Math.random() < .7 ? '196,42,53' : '201,164,92' });
+    for (let i = 0; i < 60; i++) { const p = spawn(); p.y = Math.random() * h; parts.push(p); }
+    (function tick() {
+      ctx.clearRect(0, 0, w, h);
+      parts.forEach((p, i) => {
+        p.y -= p.vy; p.x += p.vx + Math.sin(p.y / 40) * .2; p.life -= .0015;
+        if (p.y < -10 || p.life <= 0) parts[i] = spawn();
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.hue},${Math.max(p.life, 0) * .8})`;
+        ctx.shadowColor = `rgba(${p.hue},1)`; ctx.shadowBlur = 8; ctx.fill();
+      });
+      requestAnimationFrame(tick);
+    })();
+  })();
+
   // Gallery: line-art placeholders until real photos are added
   const art = {
-    rose: '<circle cx="50" cy="40" r="16"/><path d="M42 36c4-6 12-6 16 0M44 44c4 4 8 4 12 0M50 56v34M50 70c-10-4-16-2-20 4 8 2 14 0 20-4M50 78c10-4 16-2 20 4-8 2-14 0-20-4"/>',
-    moth: '<path d="M50 20v60M50 35c-20-18-38-8-34 10 4 16 22 14 34 0M50 35c20-18 38-8 34 10-4 16-22 14-34 0M50 55c-14 4-22 18-14 26 8 6 14-10 14-26M50 55c14 4 22 18 14 26-8 6-14-10-14-26"/><circle cx="32" cy="40" r="4"/><circle cx="68" cy="40" r="4"/>',
-    mandala: '<circle cx="50" cy="50" r="10"/><circle cx="50" cy="50" r="22"/><circle cx="50" cy="50" r="38" stroke-dasharray="2 5"/><path d="M50 12v16M50 72v16M12 50h16M72 50h16M23 23l11 11M66 66l11 11M77 23l-11 11M34 66l-11 11"/>',
-    dagger: '<path d="M50 8l6 52H44zM34 60h32M50 60v10"/><circle cx="50" cy="76" r="6"/><path d="M30 40c10 6 30 6 40 0"/>',
-    swallow: '<path d="M20 50c14-6 24-4 30 4 6-14 20-22 38-20-12 6-18 14-20 24 10 0 16 4 18 10-14-2-26 0-34 8-6-8-18-12-32-10 6-6 10-12 0-16z"/><circle cx="40" cy="50" r="2"/>',
-    peak: '<path d="M10 80L40 30l14 22 12-18 24 46z"/><path d="M34 40l6-10 6 10M60 40l6-6 6 8"/><circle cx="72" cy="20" r="7"/>',
-    snake: '<path d="M30 85c40 0 40-25 10-30-28-4-25-32 12-30 20 1 20 16 6 18"/><path d="M58 43l8 3-6 5"/>',
-    script: '<path d="M18 55c6-20 14-20 12 0s8-22 14-14c4 6-4 16 2 16s10-18 16-14c4 3-2 12 4 12 5 0 9-10 14-12"/><path d="M16 66h68" stroke-dasharray="1 4"/>'
+    dragon: '<path d="M20 70c10-30 40-46 62-34-10 0-16 4-18 10 8-2 14 2 14 8-10-4-20 0-24 8l-6 18c-4-8-14-10-28-10z"/><path d="M64 46c6-14 18-20 26-18-4 4-6 8-4 14"/><circle cx="74" cy="40" r="1.6" fill="currentColor"/><path d="M38 60l-6-14 10 6M48 54l-2-14 8 10"/>',
+    skull: '<path d="M50 16c-18 0-30 12-28 30 1 10 7 16 12 18v12h32V64c5-2 11-8 12-18 2-18-10-30-28-30z"/><circle cx="39" cy="44" r="7"/><circle cx="61" cy="44" r="7"/><path d="M50 54l-4 8h8zM42 76v-6M50 76v-6M58 76v-6"/><path d="M14 86c10-6 22-6 36 0 14-6 26-6 36 0"/>',
+    sigil: '<circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="28" stroke-dasharray="2 4"/><path d="M50 14L71 79 16 39h68L29 79z"/><circle cx="50" cy="50" r="4"/>',
+    sword: '<path d="M50 8l5 8-2 52h-6l-2-52z"/><path d="M30 68c8-4 14-2 20 0 6-2 12-4 20 0-8 4-14 4-20 4s-12 0-20-4z"/><path d="M50 72v12"/><circle cx="50" cy="88" r="4"/><path d="M50 30c-14 4-18 16-8 22M50 30c14 4 18 16 8 22"/>',
+    raven: '<path d="M20 60c10-4 18-14 24-26 4-8 12-12 20-10l10 4-8 2c4 8 2 20-8 28-10 8-26 8-38 2z"/><circle cx="62" cy="30" r="1.8" fill="currentColor"/><path d="M40 66l-8 18M48 66l-2 18M72 26l10-2"/><path d="M28 58c8-2 16-8 20-16"/>',
+    moth: '<path d="M50 20v60M50 35c-20-18-38-8-34 10 4 16 22 14 34 0M50 35c20-18 38-8 34 10-4 16-22 14-34 0M50 55c-14 4-22 18-14 26 8 6 14-10 14-26M50 55c14 4 22 18 14 26-8 6-14-10-14-26"/><path d="M44 42l6-6 6 6-6 6z"/><path d="M46 20c-4-6-8-8-12-8M54 20c4-6 8-8 12-8"/>',
+    castle: '<path d="M14 86h72M20 86V50h10v-8h6v8h8V30h-4v-8h20v8h-4v20h8v-8h6v8h10v36"/><path d="M46 86V72a4 4 0 0 1 8 0v14M50 22V10l8 4-8 4"/><circle cx="76" cy="18" r="8"/>',
+    rose: '<circle cx="50" cy="36" r="14"/><path d="M42 32c4-6 12-6 16 0M44 40c4 4 8 4 12 0M50 50v38"/><path d="M50 64c-10-4-16-2-20 4 8 2 14 0 20-4M50 74c10-4 16-2 20 4-8 2-14 0-20-4"/><path d="M50 58l-4-3M50 70l4-3M50 82l-4-3"/>'
   };
   const pieces = [
-    ['rose','fine','Fine-line rose · Ava'], ['mandala','black','Mandala · Dane'], ['swallow','trad','Swallow · Marisol'], ['moth','black','Luna moth · Dane'],
-    ['script','fine','Script · Ava'], ['dagger','trad','Dagger · Marisol'], ['peak','trad','Wasatch peaks · Marisol'], ['snake','fine','Botanical snake · Ava']
+    ['dragon','fantasy','Sword-wyrm · Marisol'], ['sigil','black','Pentacle sigil · Dane'], ['moth','fine','Death moth · Ava'], ['skull','fantasy','Crowned skull · Marisol'],
+    ['castle','fantasy','Forsaken keep · Marisol'], ['sword','black','Cursed blade · Dane'], ['raven','black','Raven omen · Dane'], ['rose','fine','Thorned rose · Ava']
   ];
+  const colors = { fantasy: '#c42a35', black: '#e8dfcf', fine: '#c9a45c' };
   const grid = document.getElementById('gallery-grid');
   grid.innerHTML = pieces.map(([k, cat, cap]) => `
-    <figure class="piece" data-cat="${cat}">
-      <svg viewBox="0 0 100 100" fill="none" stroke="${cat === 'trad' ? '#c8553d' : cat === 'fine' ? '#e0a458' : '#ece6dc'}" stroke-width="${cat === 'black' ? 3 : 1.6}" stroke-linecap="round" stroke-linejoin="round">${art[k]}</svg>
+    <figure class="piece reveal" data-cat="${cat}">
+      <svg viewBox="0 0 100 100" fill="none" stroke="${colors[cat]}" style="color:${colors[cat]}" stroke-width="${cat === 'black' ? 2.6 : 1.5}" stroke-linecap="round" stroke-linejoin="round">${art[k]}</svg>
       <figcaption>${cap}</figcaption>
     </figure>`).join('');
   document.querySelectorAll('.filters button').forEach(btn => btn.addEventListener('click', () => {
@@ -434,7 +545,7 @@
   // Reveal on scroll
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: 0.15 });
+  }), { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   // Booking form (front-end only: connect to Formspree, Netlify Forms or a backend to receive requests)
@@ -445,9 +556,9 @@
     const missing = [...form.querySelectorAll('[required]')].filter(el => el.type === 'checkbox' ? !el.checked : !el.value.trim());
     const email = form.elements.email;
     msg.style.display = 'block';
-    if (missing.length) { msg.textContent = 'Please fill in your name, email, idea, and confirm your age.'; missing[0].focus(); return; }
+    if (missing.length) { msg.textContent = 'Please fill in your name, email, vision, and confirm your age.'; missing[0].focus(); return; }
     if (!email.checkValidity()) { msg.textContent = 'Please enter a valid email address.'; email.focus(); return; }
-    msg.textContent = `Thanks, ${form.elements.name.value.trim().split(' ')[0]}! Your request is in. We'll reach out within 2 business days.`;
+    msg.textContent = `Your request has been received, ${form.elements.name.value.trim().split(' ')[0]}. We'll reach out within 2 business days.`;
     form.reset();
   });
 
